@@ -1,0 +1,22 @@
+# Backend .dockerignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venu/
+.venv/
+env/
+*.env
+.env*
+!.env.example
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.git/
+.gitignore
+Dockerfile
+*.md

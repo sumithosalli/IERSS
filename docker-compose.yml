@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  # ── MongoDB ────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7.0
+    container_name: ierss_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ierss_db
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - ierss_net
+
+  # ── Backend (FastAPI) ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ierss_backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: ierss_db
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      HF_TOKEN: ${HF_TOKEN}
+    ports:
+      - "8000:8000"
+    networks:
+      - ierss_net
+
+  # ── Frontend (React → Nginx) ───────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./emergency_care
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: ierss_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - ierss_net
+
+volumes:
+  mongo_data:
+
+networks:
+  ierss_net:
+    driver: bridge

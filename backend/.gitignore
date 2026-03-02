@@ -1,0 +1,38 @@
+# ── Virtual environments ───────────────────────────────────────────────────────
+venu/
+venv/
+env/
+.venv/
+
+# ── Environment variables / secrets ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python cache ──────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pycache
+
+# ── Compiled extensions ────────────────────────────────────────────────────────
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# ── Editor & OS ───────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+
+# ── Testing / coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
